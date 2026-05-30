@@ -23,6 +23,12 @@ final class SQLiteSession extends AbstractSessions {
 	public const SUPPORTED_VERSIONS = [3,4,5,6,7];
 
 	public function __construct(string $path){
+		if(pathinfo($path,PATHINFO_EXTENSION) !== 'session'){
+			$newpath = $path.chr(46).'session';
+			if(is_file($newpath)){
+				$path = $newpath;
+			}
+		}
 		$connection = new PDO('sqlite:'.$path);
 		$connection->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 		$stmt = $connection->query('SELECT number FROM version LIMIT 1');

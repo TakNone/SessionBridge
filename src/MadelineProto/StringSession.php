@@ -26,6 +26,10 @@ final class StringSession extends AbstractSessions {
 	public function __construct(string $session){
 		Magic::$can_getcwd = true;
 		Magic::$can_use_igbinary = true;
+		$path = Magic::getcwd().DIRECTORY_SEPARATOR.$session;
+		if(is_dir($path) === false){
+			throw new \InvalidArgumentException('Directory '.$path.' not found');
+		}
 		$sessionPath = new SessionPaths(session : $session);
 		$session = $sessionPath->unserialize();
 		$reflection = new \ReflectionClass($session);
