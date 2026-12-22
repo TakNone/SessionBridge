@@ -1,7 +1,7 @@
 {
     "name": "taknone/sessionbridge",
     "homepage": "https://liveproto.dev",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "description": "Migrate your Telegram session safely between libraries",
     "type": "project",
     "keywords": [
